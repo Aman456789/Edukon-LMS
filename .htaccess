@@ -1,0 +1,42 @@
+# ── Directory listing ─────────────────────────────────────────
+Options -Indexes
+
+# ── Block sensitive files from direct web access ──────────────
+<FilesMatch "^(\.env|\.git|composer\.json|composer\.lock|package\.json|package-lock\.json)">
+    Require all denied
+</FilesMatch>
+
+# ── PHP error visibility ───────────────────────────────────────
+php_flag display_errors off
+php_flag log_errors on
+
+# ── Security headers for all responses ────────────────────────
+# PHP endpoints also set these via security.php; the duplication is
+# intentional so that static .html files are covered too.
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+    # Remove server version banner
+    Header unset X-Powered-By
+    Header always unset X-Powered-By
+</IfModule>
+
+# ── Prevent access to the php/ directory via a browser URL ────
+# Individual PHP scripts within it are still callable via include/require.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct browser requests to php/ — they should only be
+    # fetched as API endpoints by the frontend JS, never navigated to.
+    RewriteCond %{THE_REQUEST} \s/php/(?!(?:auth-status|login|logout|register|courses|purchase-course|contact|test-connection)\.php) [NC]
+    RewriteRule ^ - [F,L]
+</IfModule>
+
+# ── MIME-type sniffing protection ──────────────────────────────
+<IfModule mod_mime.c>
+    AddType application/javascript .js
+    AddType text/css               .css
+</IfModule>

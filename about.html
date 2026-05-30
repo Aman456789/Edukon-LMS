@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Learn about Edukon — India's focused online learning platform built for the modern learner." />
+  <title>About Us — Edukon</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ── Navigation ────────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo">edu<span>kon</span></a>
+        <ul class="navbar__links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li data-auth class="hidden"><a href="my-courses.php">My Courses</a></li>
+        </ul>
+        <div class="navbar__actions">
+          <span class="navbar__greeting" id="nav-greeting" data-auth style="display:none"></span>
+          <a href="login.html"    class="btn btn-secondary btn-sm" data-guest>Log In</a>
+          <a href="register.html" class="btn btn-primary   btn-sm" data-guest>Register</a>
+          <a href="my-courses.php"  class="btn btn-outline btn-sm hidden" data-auth>My Courses</a>
+          <a href="php/logout.php"  class="btn btn-danger  btn-sm hidden" data-auth>Logout</a>
+        </div>
+        <button class="navbar__hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── About Hero ─────────────────────────────────────────── -->
+  <div class="about-hero">
+    <div class="container">
+      <span class="section-label">Our Story</span>
+      <h1 class="section-title" style="color:var(--white);margin-bottom:0;">
+        Built for <span class="text-accent">India's</span> Learners
+      </h1>
+    </div>
+  </div>
+
+  <!-- ── Mission ────────────────────────────────────────────── -->
+  <section class="section">
+    <div class="container">
+      <div class="about-body">
+        <span class="section-label">Our Mission</span>
+        <h2 class="section-title">Why We Built Edukon</h2>
+
+        <p>Edukon was founded with a single belief: quality technical education should be accessible to every ambitious learner in India — not just those who can afford expensive bootcamps or international subscriptions priced in dollars.</p>
+
+        <p>We noticed that most online learning platforms price their courses in USD and design their content for a Western audience. Indian learners deserve a platform that speaks their language, prices courses in rupees, and addresses the skills most in demand in the Indian job market.</p>
+
+        <p>Every course on Edukon is crafted by practitioners — developers, designers, and marketers who work in the field every day. No outdated slide decks. No theoretical fluff. Just practical, job-ready skills taught by people who use them professionally.</p>
+
+        <p>We keep our tech stack lean and our prices honest. Edukon runs on pure HTML, CSS, PHP, and MySQL — no over-engineered framework, no bloated dependency tree. We believe in understanding the fundamentals before reaching for abstractions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Values ─────────────────────────────────────────────── -->
+  <section class="section section--dark">
+    <div class="container text-center">
+      <span class="section-label">What We Stand For</span>
+      <h2 class="section-title">Our <span class="text-accent">Values</span></h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <span class="feature-item__icon">🎯</span>
+          <h3 class="feature-item__title">Focused Learning</h3>
+          <p class="feature-item__text">No fluff. Every lesson is crafted to deliver maximum value in minimum time so learners can apply skills immediately.</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-item__icon">🤝</span>
+          <h3 class="feature-item__title">Honest Pricing</h3>
+          <p class="feature-item__text">All prices in Indian Rupees. No dollar conversions, no surprise charges. What you see is what you pay.</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-item__icon">🔐</span>
+          <h3 class="feature-item__title">Privacy First</h3>
+          <p class="feature-item__text">Your data is never sold. Passwords are bcrypt-hashed. We take security seriously at every layer.</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-item__icon">📈</span>
+          <h3 class="feature-item__title">Real Outcomes</h3>
+          <p class="feature-item__text">We measure success by the jobs our students get and the projects they ship, not the certificates they collect.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Team ───────────────────────────────────────────────── -->
+  <section class="section section--off">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:48px;">
+        <span class="section-label">The People</span>
+        <h2 class="section-title">Meet the <span class="text-accent">Team</span></h2>
+        <p class="section-subtitle" style="margin:0 auto;">A focused learning project built around practical courses, clear pricing, and support for learners across India.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-card__avatar">AS</div>
+          <p class="team-card__name">Aman Sharma</p>
+          <p class="team-card__role">Founder &amp; Course Lead</p>
+        </div>
+        <div class="team-card">
+          <div class="team-card__avatar">ES</div>
+          <p class="team-card__name">Edukon Support</p>
+          <p class="team-card__role">Learner Support</p>
+        </div>
+        <div class="team-card">
+          <div class="team-card__avatar">CD</div>
+          <p class="team-card__name">Course Desk</p>
+          <p class="team-card__role">Content Operations</p>
+        </div>
+        <div class="team-card">
+          <div class="team-card__avatar">TL</div>
+          <p class="team-card__name">Tech Lab</p>
+          <p class="team-card__role">Platform Maintenance</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Stats / Numbers ────────────────────────────────────── -->
+  <section class="section">
+    <div class="container text-center">
+      <span class="section-label">By the Numbers</span>
+      <h2 class="section-title">Edukon <span class="text-accent">at a Glance</span></h2>
+      <div class="hero__stats" style="justify-content:center;border:none;padding-top:0;margin-top:40px;">
+        <div>
+          <div class="hero__stat-num" style="color:var(--navy-800);">6+</div>
+          <div class="hero__stat-label" style="color:var(--text-mute);">Courses Available</div>
+        </div>
+        <div>
+          <div class="hero__stat-num" style="color:var(--navy-800);">4</div>
+          <div class="hero__stat-label" style="color:var(--text-mute);">Subject Categories</div>
+        </div>
+        <div>
+          <div class="hero__stat-num" style="color:var(--navy-800);">100%</div>
+          <div class="hero__stat-label" style="color:var(--text-mute);">Online &amp; Self-Paced</div>
+        </div>
+        <div>
+          <div class="hero__stat-num" style="color:var(--accent);">₹</div>
+          <div class="hero__stat-label" style="color:var(--text-mute);">Priced in INR</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ────────────────────────────────────────────────── -->
+  <section class="section section--dark text-center">
+    <div class="container">
+      <span class="section-label">Join Edukon</span>
+      <h2 class="section-title">Start Your Journey Today</h2>
+      <p class="section-subtitle" style="margin:0 auto 36px;">
+        Browse our courses, create a free account, and take the first step towards a better career.
+      </p>
+      <div class="hero__cta" style="justify-content:center;">
+        <a href="courses.html" class="btn btn-primary btn-lg">Browse Courses</a>
+        <a href="contact.html" class="btn btn-secondary btn-lg">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand-logo">edu<span>kon</span></div>
+          <p class="footer__brand-text">India's focused online learning platform for ambitious learners who want real skills, not certificates.</p>
+        </div>
+        <div>
+          <p class="footer__col-title">Platform</p>
+          <ul class="footer__links">
+            <li><a href="courses.html">All Courses</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__col-title">Account</p>
+          <ul class="footer__links">
+            <li><a href="register.html">Register</a></li>
+            <li><a href="login.html">Log In</a></li>
+            <li><a href="my-courses.php">My Courses</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__col-title">Categories</p>
+          <ul class="footer__links">
+            <li><a href="courses.html?category=web-development">Web Development</a></li>
+            <li><a href="courses.html?category=data-science">Data Science</a></li>
+            <li><a href="courses.html?category=ui-ux-design">UI/UX Design</a></li>
+            <li><a href="courses.html?category=digital-marketing">Digital Marketing</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; 2025 <span>Edukon</span>. All rights reserved. Made with ♥ in India.</p>
+        <p class="footer__copy">Prices in <span>₹ INR</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/lms-auth.js"></script>
+</body>
+</html>

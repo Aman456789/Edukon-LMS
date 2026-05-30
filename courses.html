@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse all Edukon courses in Web Development, Data Science, Design, and Digital Marketing. Filter by category and search in real-time." />
+  <title>All Courses — Edukon</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ── Navigation ──────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo">edu<span>kon</span></a>
+        <ul class="navbar__links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li data-auth class="hidden"><a href="my-courses.php">My Courses</a></li>
+        </ul>
+        <div class="navbar__actions">
+          <span class="navbar__greeting" id="nav-greeting" data-auth style="display:none"></span>
+          <a href="login.html"    class="btn btn-secondary btn-sm" data-guest>Log In</a>
+          <a href="register.html" class="btn btn-primary   btn-sm" data-guest>Register</a>
+          <a href="my-courses.php"  class="btn btn-outline btn-sm hidden" data-auth>My Courses</a>
+          <a href="php/logout.php"  class="btn btn-danger  btn-sm hidden" data-auth>Logout</a>
+        </div>
+        <button class="navbar__hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Page Header ────────────────────────────────────────── -->
+  <div class="page-header">
+    <div class="container">
+      <span class="section-label">Our Curriculum</span>
+      <h1 class="page-header__title">All Courses</h1>
+      <p class="page-header__sub">Expert-led courses across Web Development, Data Science, Design & Marketing — all in ₹ INR.</p>
+    </div>
+  </div>
+
+  <!-- ── Courses Section ─────────────────────────────────────── -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Search & Filter Bar -->
+      <div class="search-bar">
+        <div class="search-bar__input-wrap">
+          <span class="search-bar__icon">🔍</span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-bar__input"
+            placeholder="Search courses…"
+            autocomplete="off"
+            aria-label="Search courses"
+          />
+        </div>
+        <select id="category-filter" class="search-bar__select" aria-label="Filter by category">
+          <option value="">All Categories</option>
+          <!-- Populated dynamically by course-search.js -->
+        </select>
+      </div>
+
+      <!-- Count label -->
+      <p class="courses-count" id="course-count">Loading courses…</p>
+
+      <!-- Loader -->
+      <div class="loader" id="courses-loader">
+        <div class="loader__spinner"></div>
+        <p class="loader__text">Fetching courses…</p>
+      </div>
+
+      <!-- Error message -->
+      <p id="courses-error" style="display:none;color:var(--danger);padding:20px 0;"></p>
+
+      <!-- Course Grid (filled by JS) -->
+      <div class="course-grid" id="course-grid" style="display:none;"></div>
+
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand-logo">edu<span>kon</span></div>
+          <p class="footer__brand-text">India's focused online learning platform for ambitious learners who want real skills.</p>
+        </div>
+        <div>
+          <p class="footer__col-title">Platform</p>
+          <ul class="footer__links">
+            <li><a href="courses.html">All Courses</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__col-title">Account</p>
+          <ul class="footer__links">
+            <li><a href="register.html">Register</a></li>
+            <li><a href="login.html">Log In</a></li>
+            <li><a href="my-courses.php">My Courses</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__col-title">Categories</p>
+          <ul class="footer__links">
+            <li><a href="courses.html">Web Development</a></li>
+            <li><a href="courses.html">Data Science</a></li>
+            <li><a href="courses.html">UI/UX Design</a></li>
+            <li><a href="courses.html">Digital Marketing</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; 2025 <span>Edukon</span>. All rights reserved. Made with ♥ in India.</p>
+        <p class="footer__copy">Prices in <span>₹ INR</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/lms-auth.js"></script>
+  <script src="assets/js/course-search.js"></script>
+
+  <!-- Pre-select category from URL param (e.g. courses.html?category=web-development) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var params   = new URLSearchParams(window.location.search);
+      var catParam = params.get('category');
+      if (catParam) {
+        // Wait for select to be populated by course-search.js then set value
+        var attempts = 0;
+        var interval = setInterval(function () {
+          var sel = document.getElementById('category-filter');
+          if (sel && sel.options.length > 1) {
+            sel.value = catParam;
+            sel.dispatchEvent(new Event('change'));
+            clearInterval(interval);
+          }
+          if (++attempts > 20) clearInterval(interval);
+        }, 200);
+      }
+    });
+  </script>
+</body>
+</html>

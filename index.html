@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Edukon offers practical online courses in web development, data science, design, and digital marketing." />
+  <title>Edukon - Online Courses in INR</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ── Navigation ──────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo">edu<span>kon</span></a>
+
+        <ul class="navbar__links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <!-- Shown only when logged in -->
+          <li data-auth class="hidden"><a href="my-courses.php">My Courses</a></li>
+        </ul>
+
+        <div class="navbar__actions">
+          <span class="navbar__greeting" id="nav-greeting" data-auth style="display:none"></span>
+          <!-- Guest buttons -->
+          <a href="login.html"    class="btn btn-secondary btn-sm" data-guest>Log In</a>
+          <a href="register.html" class="btn btn-primary   btn-sm" data-guest>Register</a>
+          <!-- Auth buttons -->
+          <a href="my-courses.php"   class="btn btn-outline  btn-sm hidden" data-auth>My Courses</a>
+          <a href="php/logout.php"   class="btn btn-danger   btn-sm hidden" data-auth>Logout</a>
+        </div>
+
+        <button class="navbar__hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ─────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero__inner">
+        <div class="hero__content">
+          <div class="hero__eyebrow">Online courses priced in INR</div>
+          <h1 class="hero__title">
+            Learn useful skills<br/>
+            <em>at your own pace</em>
+          </h1>
+          <p class="hero__subtitle">
+            Browse clear, practical courses in Web Development, Data Science, Design, and Digital Marketing. Enrol once and learn whenever you have time.
+          </p>
+          <div class="hero__cta">
+            <a href="courses.html" class="btn btn-primary btn-lg">Browse Courses</a>
+            <a href="register.html" class="btn btn-secondary btn-lg">Join Free</a>
+          </div>
+          <div class="hero__stats">
+            <div>
+              <div class="hero__stat-num">6+</div>
+              <div class="hero__stat-label">Courses</div>
+            </div>
+            <div>
+              <div class="hero__stat-num">4</div>
+              <div class="hero__stat-label">Categories</div>
+            </div>
+            <div>
+              <div class="hero__stat-num">100%</div>
+              <div class="hero__stat-label">Online Learning</div>
+            </div>
+            <div>
+              <div class="hero__stat-num">₹</div>
+              <div class="hero__stat-label">INR Pricing</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual card stack -->
+        <div class="hero__visual">
+          <div class="hero__card">
+            <div class="hero__card-accent"></div>
+            <p style="font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:14px;">Featured Courses</p>
+            <div class="hero__course-preview">
+              <div class="hero__preview-item">
+                <div class="hero__preview-icon">💻</div>
+                <div>
+                  <div class="hero__preview-title">JavaScript: Zero to Expert</div>
+                  <div class="hero__preview-price">₹2,499</div>
+                </div>
+              </div>
+              <div class="hero__preview-item">
+                <div class="hero__preview-icon">📊</div>
+                <div>
+                  <div class="hero__preview-title">Python for Data Science</div>
+                  <div class="hero__preview-price">₹2,999</div>
+                </div>
+              </div>
+              <div class="hero__preview-item">
+                <div class="hero__preview-icon">🎨</div>
+                <div>
+                  <div class="hero__preview-title">UI/UX Design Fundamentals</div>
+                  <div class="hero__preview-price">₹1,999</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Why Edukon ────────────────────────────────────────── -->
+  <section class="section section--dark">
+    <div class="container text-center">
+      <span class="section-label">Why Edukon</span>
+      <h2 class="section-title">Simple, practical <span class="text-accent">learning</span></h2>
+      <p class="section-subtitle" style="margin:0 auto;">
+        Pick a course, follow the lessons, and come back whenever you need a refresher.
+      </p>
+      <div class="features-grid">
+        <div class="feature-item">
+          <span class="feature-item__icon">🏆</span>
+          <h3 class="feature-item__title">Practical Lessons</h3>
+          <p class="feature-item__text">Courses focus on concepts you can apply in projects, assignments, and everyday work.</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-item__icon">📱</span>
+          <h3 class="feature-item__title">Learn Anywhere</h3>
+          <p class="feature-item__text">Open your courses on a laptop, tablet, or mobile whenever you want to study.</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-item__icon">🔒</span>
+          <h3 class="feature-item__title">Lifetime Access</h3>
+          <p class="feature-item__text">Once enrolled, your course stays in your account so you can revisit it later.</p>
+        </div>
+        <div class="feature-item">
+          <span class="feature-item__icon">₹</span>
+          <h3 class="feature-item__title">INR Pricing</h3>
+          <p class="feature-item__text">Course prices are shown in Indian Rupees, so the final amount is easy to understand.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Featured Courses ───────────────────────────────────── -->
+  <section class="section section--off">
+    <div class="container">
+      <span class="section-label">Explore</span>
+      <h2 class="section-title">Featured <span class="text-accent">Courses</span></h2>
+      <p class="section-subtitle">A few courses students usually start with.</p>
+
+      <!-- Static featured cards (top 3 courses hardcoded for homepage) -->
+      <div class="course-grid">
+
+        <article class="course-card">
+          <div class="course-card__thumb">
+            <span class="course-card__thumb-fallback">💻</span>
+            <span class="course-card__badge">Web Development</span>
+          </div>
+          <div class="course-card__body">
+            <p class="course-card__category">Web Development</p>
+            <h3 class="course-card__title">Complete HTML &amp; CSS Masterclass</h3>
+            <p class="course-card__desc">Learn HTML5 and CSS3 from scratch and build beautiful, responsive websites using Flexbox and CSS Grid.</p>
+            <div class="course-card__footer">
+              <div class="course-card__price">₹1,499 <span>INR</span></div>
+              <a href="course-details.php?slug=complete-html-css-masterclass" class="btn btn-primary btn-sm">View Course</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <div class="course-card__thumb">
+            <span class="course-card__thumb-fallback">📊</span>
+            <span class="course-card__badge">Data Science</span>
+          </div>
+          <div class="course-card__body">
+            <p class="course-card__category">Data Science</p>
+            <h3 class="course-card__title">Python for Data Science</h3>
+            <p class="course-card__desc">Start your data science journey with Python, NumPy, Pandas, and Matplotlib using real-world datasets.</p>
+            <div class="course-card__footer">
+              <div class="course-card__price">₹2,999 <span>INR</span></div>
+              <a href="course-details.php?slug=python-for-data-science" class="btn btn-primary btn-sm">View Course</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="course-card">
+          <div class="course-card__thumb">
+            <span class="course-card__thumb-fallback">🎨</span>
+            <span class="course-card__badge">Design</span>
+          </div>
+          <div class="course-card__body">
+            <p class="course-card__category">UI/UX Design</p>
+            <h3 class="course-card__title">UI/UX Design Fundamentals</h3>
+            <p class="course-card__desc">Learn design thinking, wireframing, and Figma prototyping from the ground up. No design experience needed.</p>
+            <div class="course-card__footer">
+              <div class="course-card__price">₹1,999 <span>INR</span></div>
+              <a href="course-details.php?slug=ui-ux-design-fundamentals" class="btn btn-primary btn-sm">View Course</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="text-center mt-40">
+        <a href="courses.html" class="btn btn-outline btn-lg">View All Courses &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA Banner ─────────────────────────────────────────── -->
+  <section class="section section--dark text-center">
+    <div class="container">
+      <span class="section-label">Get Started Today</span>
+      <h2 class="section-title">Ready to Start Learning?</h2>
+      <p class="section-subtitle" style="margin: 0 auto 36px;">
+        Create an account, choose a course, and keep your learning progress in one place.
+      </p>
+      <a href="register.html" class="btn btn-primary btn-lg">Create Account</a>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand-logo">edu<span>kon</span></div>
+          <p class="footer__brand-text">Practical online courses with simple pricing and lifetime access.</p>
+          <a href="courses.html" class="btn btn-primary btn-sm">Browse Courses</a>
+        </div>
+        <div>
+          <p class="footer__col-title">Platform</p>
+          <ul class="footer__links">
+            <li><a href="courses.html">All Courses</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__col-title">Account</p>
+          <ul class="footer__links">
+            <li><a href="register.html">Register</a></li>
+            <li><a href="login.html">Log In</a></li>
+            <li><a href="my-courses.php">My Courses</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__col-title">Categories</p>
+          <ul class="footer__links">
+            <li><a href="courses.html?category=web-development">Web Development</a></li>
+            <li><a href="courses.html?category=data-science">Data Science</a></li>
+            <li><a href="courses.html?category=ui-ux-design">UI/UX Design</a></li>
+            <li><a href="courses.html?category=digital-marketing">Digital Marketing</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; 2025 <span>Edukon</span>. All rights reserved. Made with ♥ in India.</p>
+        <p class="footer__copy">Prices in <span>₹ INR</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/lms-auth.js"></script>
+</body>
+</html>

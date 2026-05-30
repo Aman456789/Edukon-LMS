@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact Edukon for course questions, account help, or general support." />
+  <title>Contact Us — Edukon</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ── Navigation ────────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo">edu<span>kon</span></a>
+        <ul class="navbar__links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li data-auth class="hidden"><a href="my-courses.php">My Courses</a></li>
+        </ul>
+        <div class="navbar__actions">
+          <span class="navbar__greeting" id="nav-greeting" data-auth style="display:none"></span>
+          <a href="login.html"    class="btn btn-secondary btn-sm" data-guest>Log In</a>
+          <a href="register.html" class="btn btn-primary   btn-sm" data-guest>Register</a>
+          <a href="my-courses.php"  class="btn btn-outline btn-sm hidden" data-auth>My Courses</a>
+          <a href="php/logout.php"  class="btn btn-danger  btn-sm hidden" data-auth>Logout</a>
+        </div>
+        <button class="navbar__hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Page Header ────────────────────────────────────────── -->
+  <div class="page-header">
+    <div class="container">
+      <span class="section-label">Contact</span>
+      <h1 class="page-header__title">How can we help?</h1>
+      <p class="page-header__sub">Send a message about courses, accounts, payments, or anything that needs attention.</p>
+    </div>
+  </div>
+
+  <!-- ── Contact Section ────────────────────────────────────── -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Left: Info -->
+        <div class="contact-info">
+          <h2 class="contact-info__title">Get in touch</h2>
+          <p class="contact-info__text">
+            Tell us what you need help with. We usually reply within one business day.
+          </p>
+
+          <div class="contact-detail">
+            <div class="contact-detail__icon">📧</div>
+            <div>
+              <p class="contact-detail__label">Email</p>
+              <p class="contact-detail__value">amansharma8890i@gmail.com</p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail__icon">📍</div>
+            <div>
+              <p class="contact-detail__label">Location</p>
+              <p class="contact-detail__value">Kota, Rajasthan, India</p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail__icon">⏱️</div>
+            <div>
+              <p class="contact-detail__label">Response Time</p>
+              <p class="contact-detail__value">Within 24 hours on business days</p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail__icon">💬</div>
+            <div>
+              <p class="contact-detail__label">Languages</p>
+              <p class="contact-detail__value">English &amp; Hindi</p>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <p style="font-size:.9rem;color:var(--text-mid);">
+            <strong style="color:var(--navy-800);">Looking for course support?</strong><br/>
+            Check our <a href="courses.html" style="color:var(--accent);font-weight:600;">course catalogue</a>
+            or your <a href="my-courses.php" style="color:var(--accent);font-weight:600;">enrolled courses</a> first.
+          </p>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="contact-form-card">
+          <h3>Send Us a Message</h3>
+
+          <!-- Alert -->
+          <div class="form-alert" id="contact-alert" role="alert"></div>
+
+          <form id="contact-form" novalidate>
+
+            <div class="flex gap-16" style="flex-wrap:wrap;">
+              <div class="form-group" style="flex:1;min-width:180px;">
+                <label for="contact-name">Your Name</label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  placeholder="Full name"
+                  required
+                  maxlength="120"
+                />
+              </div>
+              <div class="form-group" style="flex:1;min-width:180px;">
+                <label for="contact-email">Email Address</label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="email"
+                  placeholder="Email address"
+                  required
+                  maxlength="180"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-subject">Subject</label>
+              <input
+                type="text"
+                id="contact-subject"
+                name="subject"
+                placeholder="Subject"
+                maxlength="200"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message">Message</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                placeholder="Type your message here..."
+                required
+                maxlength="2000"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full btn-lg">
+              Send Message &rarr;
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ Teaser ─────────────────────────────────────────── -->
+  <section class="section section--off">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:40px;">
+        <span class="section-label">Quick Answers</span>
+        <h2 class="section-title">Common <span class="text-accent">Questions</span></h2>
+      </div>
+      <div style="max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:16px;">
+
+        <details style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px 20px;">
+          <summary style="font-weight:600;cursor:pointer;color:var(--navy-800);list-style:none;">
+            ▸ &nbsp;Are courses priced in INR?
+          </summary>
+          <p style="margin-top:12px;font-size:.92rem;color:var(--text-mid);">
+            Yes — every course on Edukon is priced in Indian Rupees (₹). You will never see a dollar amount on this platform.
+          </p>
+        </details>
+
+        <details style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px 20px;">
+          <summary style="font-weight:600;cursor:pointer;color:var(--navy-800);list-style:none;">
+            ▸ &nbsp;Do I get lifetime access after purchasing?
+          </summary>
+          <p style="margin-top:12px;font-size:.92rem;color:var(--text-mid);">
+            Absolutely. Once you purchase a course, it is added permanently to your library. Access it whenever you want, from any device.
+          </p>
+        </details>
+
+        <details style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px 20px;">
+          <summary style="font-weight:600;cursor:pointer;color:var(--navy-800);list-style:none;">
+            ▸ &nbsp;How do I access my courses after purchase?
+          </summary>
+          <p style="margin-top:12px;font-size:.92rem;color:var(--text-mid);">
+            Log in to your Edukon account and navigate to <strong>My Courses</strong>. All your enrolled courses will be listed there.
+          </p>
+        </details>
+
+        <details style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px 20px;">
+          <summary style="font-weight:600;cursor:pointer;color:var(--navy-800);list-style:none;">
+            ▸ &nbsp;Is my payment information secure?
+          </summary>
+          <p style="margin-top:12px;font-size:.92rem;color:var(--text-mid);">
+            Yes. Payments are processed securely. We never store raw card details. Your password is hashed using bcrypt and your personal data is never sold or shared.
+          </p>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand-logo">edu<span>kon</span></div>
+          <p class="footer__brand-text">Practical online courses with simple pricing and lifetime access.</p>
+        </div>
+        <div>
+          <p class="footer__col-title">Platform</p>
+          <ul class="footer__links">
+            <li><a href="courses.html">All Courses</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__col-title">Account</p>
+          <ul class="footer__links">
+            <li><a href="register.html">Register</a></li>
+            <li><a href="login.html">Log In</a></li>
+            <li><a href="my-courses.php">My Courses</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__col-title">Categories</p>
+          <ul class="footer__links">
+            <li><a href="courses.html?category=web-development">Web Development</a></li>
+            <li><a href="courses.html?category=data-science">Data Science</a></li>
+            <li><a href="courses.html?category=ui-ux-design">UI/UX Design</a></li>
+            <li><a href="courses.html?category=digital-marketing">Digital Marketing</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; 2025 <span>Edukon</span>. All rights reserved. Made with ♥ in India.</p>
+        <p class="footer__copy">Prices in <span>₹ INR</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/lms-auth.js"></script>
+</body>
+</html>

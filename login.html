@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Log in to your Edukon account to access your purchased courses." />
+  <title>Log In — Edukon</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ── Minimal Navigation ────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo">edu<span>kon</span></a>
+        <div class="navbar__actions">
+          <span style="font-size:.88rem;color:rgba(255,255,255,.5);">Don't have an account?</span>
+          <a href="register.html" class="btn btn-primary btn-sm">Register Free</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Auth Page ───────────────────────────────────────────── -->
+  <main class="auth-page">
+    <div class="auth-card">
+
+      <div class="auth-card__logo">edu<span>kon</span></div>
+      <p class="auth-card__subtitle">Welcome back — log in to continue learning.</p>
+
+      <!-- Alert -->
+      <div class="form-alert" id="login-alert" role="alert"></div>
+
+      <form id="login-form" novalidate>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Email address"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">
+            Password
+            <a href="#" style="float:right;font-weight:400;color:var(--accent);font-size:.82rem;"
+               tabindex="-1">Forgot password?</a>
+          </label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+            autocomplete="current-password"
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top:8px;">
+          Log In
+        </button>
+      </form>
+
+      <p class="auth-card__link">
+        Don't have an account? <a href="register.html">Create one free &rarr;</a>
+      </p>
+
+      <hr class="divider" style="margin:24px 0;" />
+      <p style="text-align:center;font-size:.8rem;color:var(--text-mute);">
+        By logging in you agree to our Terms of Service and Privacy Policy.
+      </p>
+    </div>
+  </main>
+
+  <script src="assets/js/lms-auth.js"></script>
+
+  <!-- Redirect already-logged-in users away from login page -->
+  <script>
+    (async function () {
+      try {
+        var res  = await fetch('php/auth-status.php', { cache: 'no-store' });
+        var data = await res.json();
+        if (data.logged_in) {
+          window.location.href = 'index.html';
+        }
+      } catch (e) { /* fail silently */ }
+    })();
+  </script>
+</body>
+</html>
